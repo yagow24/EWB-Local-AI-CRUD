@@ -1,0 +1,15 @@
+[Unit]
+Description=EWB Student Assistant
+After=network.target ollama.service
+
+[Service]
+DynamicUser=yes
+StateDirectory=ewb
+Environment=STUDENT_DB=/var/lib/ewb/students.db
+WorkingDirectory=/opt/ewb
+ExecStart=/opt/ewb/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
